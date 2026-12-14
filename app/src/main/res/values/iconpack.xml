@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="icon_pack" translatable="false">
+        <item>31d4dd9e1f0232116ceb6da338880387</item>
+        <item>3663f86e329d76b524c8eba9fb9b155e</item>
+        <item>5b8087ca7d5055d02b66b7f87c93350f</item>
+        <item>77b8ee61b2657757024b75969a4d17ce</item>
+        <item>9a424180cdb4792d0b18cb60bd2ee5b4</item>
+        <item>c4d199e687dabb5b5dd87de71eeec62c</item>
+        <item>d42b7b419d05e72d283a01b03e3d41fd</item>
+    </string-array>
+</resources>
