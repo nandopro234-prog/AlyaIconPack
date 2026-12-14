@@ -14,10 +14,39 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - uses: android-actions/setup-android@v3
-        with:
-          api-level: 34
-          build-tools: '34.0.0'
+      - name: Fix drawable names and XML
+        run: |
+          python3 - << 'EOF'
+          import re
+          from pathlib import Path
+
+          res_dir = Path("app/src/main/res")
+          drawable_dir = res_dir / "drawable"
+
+          for p in list(drawable_dir.glob("*.png")):
+              clean = re.sub(r'[^a-z0-9_]', '_', p.stem.lower())
+              if not clean or not clean[0].isalpha():
+                  clean = "alya_" + clean
+              target = drawable_dir / f"{clean}.png"
+              if p != target:
+                  p.rename(target)
+
+          names = sorted([p.stem for p in drawable_dir.glob("*.png")])
+
+          iconpack = ['<?xml version="1.0" encoding="utf-8"?>', '<resources>', '    <string-array name="icon_pack" translatable="false">']
+          drawable_xml = ['<?xml version="1.0" encoding="utf-8"?>', '<resources>', '    <version>1</version>', '    <category title="Alya" />']
+
+          for n in names:
+              iconpack.append(f'        <item>{n}</item>')
+              drawable_xml.append(f'    <item drawable="{n}" />')
+
+          iconpack += ['    </string-array>', '</resources>']
+          drawable_xml += ['</resources>']
+
+          (res_dir / "values/iconpack.xml").write_text("\n".join(iconpack))
+          (res_dir / "xml/drawable.xml").write_text("\n".join(drawable_xml))
+          print("Drawables validos:", names)
+          EOF
       - name: Build Debug APK
         run: gradle assembleDebug --stacktrace
       - name: Upload APK
